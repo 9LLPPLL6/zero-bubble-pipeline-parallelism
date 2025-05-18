@@ -13,7 +13,7 @@ DIR=`pwd`
 BASE_PATH="/mnt/zero-bubble-pipeline-parallelism"
 DATASET_1="${BASE_PATH}/Models/llama/data/oscar-en-10k-meg-llama_text_document"
 DATASET="1 ${DATASET_1}"
-TOKENIZER_PATH=${BASE_PATH}/tokenizer1.model
+TOKENIZER_PATH=${BASE_PATH}/Models/llama/tokenizer1.model
 
 # Running locally
 if [ -z "$WORLD_SIZE" ]; then
@@ -98,8 +98,8 @@ options=" \
   --hidden-size $HIDDEN_SIZE \
   --ffn-hidden-size $FFN_HIDDEN_SIZE \
   --num-attention-heads $ATTENTION_HEADS \
-  --seq-length 1024 \
-  --max-position-embeddings 1024 \
+  --seq-length 2048 \
+  --max-position-embeddings 2048 \
   --micro-batch-size $MICRO_BATCH_SIZE \
   --global-batch-size $GLOBAL_BATCH_SIZE \
   --train-iters 500 \
@@ -123,7 +123,6 @@ options=" \
   --use-legacy-models \
   --distributed-backend nccl \
   --no-barrier-with-level-1-timing \
-  --no-query-key-layer-scaling \
   --attention-dropout 0 \
   --hidden-dropout 0 \
   --use-rotary-position-embeddings \
@@ -144,6 +143,7 @@ options=" \
 # --transformer-impl local \
 # --no-barrier-with-level-1-timing \
 # --use-distributed-optimizer \
+# --no-query-key-layer-scaling \
 
 if [ -z "$FP32" ]; then
   options="$options --fp16"

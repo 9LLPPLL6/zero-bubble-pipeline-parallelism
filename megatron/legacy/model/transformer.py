@@ -284,7 +284,7 @@ class ParallelMLP(MegatronModule):
 
         # [s, b, 4hp]
         intermediate_parallel, bias_parallel = self.dense_h_to_4h(hidden_states)
-        assert self.bias_gelu_fusion
+        # assert self.bias_gelu_fusion
         if self.bias_gelu_fusion:
             assert self.add_bias is True
             assert self.activation_func == F.gelu
@@ -501,7 +501,7 @@ class CoreAttention(MegatronModule):
         query_layer = query_layer.reshape(output_size[2],
                                           output_size[0] * output_size[1], -1)
         # [sk, b, np, hn] -> [sk, b * np, hn]
-        key_layer = key_layer.view(output_size[3],
+        key_layer = key_layer.reshape(output_size[3],
                                    output_size[0] * output_size[1], -1)
 
         # preallocting input tensor: [b * np, sq, sk]
