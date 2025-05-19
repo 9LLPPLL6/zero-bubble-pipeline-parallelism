@@ -5,7 +5,6 @@ from functools import reduce
 from typing import Callable, List, Optional, Tuple, Union
 
 import torch
-
 from megatron import core
 from megatron.core import ModelParallelConfig
 from megatron.core.parallel_state import (

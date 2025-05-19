@@ -1158,7 +1158,7 @@ def train(forward_step_func, model, optimizer, opt_param_scheduler,
             torch.profiler.ProfilerActivity.CPU,
             torch.profiler.ProfilerActivity.CUDA,
         ],
-        schedule=torch.profiler.schedule(wait=0,warmup=300,active=1),
+        schedule=torch.profiler.schedule(wait=0,warmup=300,active=5),
         on_trace_ready=trace_handler
     ) as prof:
 
@@ -1202,7 +1202,7 @@ def train(forward_step_func, model, optimizer, opt_param_scheduler,
                         opt_param_scheduler,
                         config, no_optimizer_post_validation)
             prof.step()
-            if iteration == 302:
+            if iteration == 305:
                 et.stop()
                 
                 
